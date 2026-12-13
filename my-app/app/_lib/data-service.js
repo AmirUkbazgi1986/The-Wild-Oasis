@@ -151,10 +151,17 @@ export async function getSettings() {
 export async function getCountries() {
   try {
     const res = await fetch(
-      "https://restcountries.com/v2/all?fields=name,flag",
+      "https://api.restcountries.com/countries/v5?response_fields=names.common,flag.emoji&pretty",
+      {
+        headers: {
+          Authorization: "Bearer rc_live_c33ab18e9bae47e89399a75c85bed23b",
+        },
+      },
     );
+    // console.log("res", res);
     const countries = await res.json();
-    return countries;
+    // console.log("countries", countries);
+    return countries.data.objects;
   } catch {
     throw new Error("Could not fetch countries");
   }

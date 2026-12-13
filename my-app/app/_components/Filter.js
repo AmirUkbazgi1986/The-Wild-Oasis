@@ -6,12 +6,14 @@ function Filter() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-
   const activeFilter = searchParams.get("capacity") ?? "all";
 
+  console.log("searchParams", searchParams);
   const handleFilterChange = (filter) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("capacity", filter);
+
+    // /cabins?capacity=small will be the same as `${pathname}?${params.toString()}` here pathname is /cabins and params.toString() is capacity=small;
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   };
   return (
