@@ -3,6 +3,7 @@ import CabinCard from "@/app/_components/CabinCard";
 
 async function CabinList({ filter }) {
   const cabins = await getCabins();
+
   if (!cabins.length) return null;
 
   let displayedCabins;

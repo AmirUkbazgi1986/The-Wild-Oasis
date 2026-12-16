@@ -1,28 +1,27 @@
 "use client";
 import { useReservation } from "@/app/_components/ReservationContext";
-function ReservationForm({ cabin }) {
+
+function ReservationForm({ cabin, user }) {
   const { range } = useReservation();
-  console.log("ReservationForm range:", range.from, range.to);
+
   // CHANGE
   const { maxCapacity } = cabin;
 
   return (
     <div className="scale-[1.01]">
       <div className="bg-primary-800 text-primary-300 px-16 py-2 flex justify-between items-center">
-        <p>Logged in as</p>
-        {/* <p>{range.from}</p>
-        <p>{range.to}</p> */}
+        <p>Logged in as </p>
 
-        {/* <div className='flex gap-4 items-center'>
+        <div className="flex gap-4 items-center">
           <img
-            // Important to display google profile images
-            referrerPolicy='no-referrer'
-            className='h-8 rounded-full'
             src={user.image}
             alt={user.name}
+            // Important to display google profile images
+            referrerPolicy="no-referrer"
+            className="h-8 rounded-full"
           />
           <p>{user.name}</p>
-        </div> */}
+        </div>
       </div>
 
       <form className="bg-primary-900 py-10 px-16 text-lg flex gap-5 flex-col">
