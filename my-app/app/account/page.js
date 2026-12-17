@@ -4,6 +4,7 @@ export const metadata = {
 };
 async function Page() {
   const session = await auth();
+  // console.log("session", session);
   const firstName = session?.user?.name?.split(" ")[0] || "Guest";
   return (
     <div>
