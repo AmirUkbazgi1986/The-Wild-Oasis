@@ -3,11 +3,14 @@ import { getCountries } from "@/app/_lib/data-service";
 // Let's imagine your colleague already built this component 😃
 
 async function SelectCountry({ defaultCountry, name, id, className }) {
+  console.log(defaultCountry);
   const countries = await getCountries();
   // console.log("countries", countries);
   const flag =
-    countries.find((country) => country.name === defaultCountry)?.flag ?? "";
+    countries.find((country) => country.names.common === defaultCountry)
+      ?.flag ?? "";
 
+  // console.log("Flag", flag);
   return (
     <select
       name={name}

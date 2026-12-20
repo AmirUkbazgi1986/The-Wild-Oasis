@@ -38,7 +38,7 @@ export const authOptions = {
       // Add user ID to session object
       const guest = await getGuest(session.user.email);
       if (guest) {
-        session.user.id = guest.id;
+        session.user.guestId = guest.id;
       }
       return session;
     },
